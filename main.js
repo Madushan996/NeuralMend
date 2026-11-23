@@ -17,7 +17,9 @@ if (hamburger) {
     <a class="mm-sub" href="service-automation.html">Automation &amp; AI Consultation</a>
     <a class="mm-sub" href="service-amazon-agent.html">Amazon Agent Creation</a>
     <a class="mm-sub" href="service-creative.html">Creative Productions</a>
-    <a href="index.html#contact">Get Started</a>
+    <a href="index.html#process">Process</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="index.html#contact">Free Consultation</a>
   `;
   document.body.appendChild(mobileMenu);
   hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
@@ -59,76 +61,49 @@ if (serviceInput) {
   }
 }
 
-/* ─── PARTICLE CANVAS ─── */
-(function initParticles() {
-  const canvas = document.getElementById('particleCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let W, H, particles = [];
-  const BLUE = '56,189,248';
-  const COUNT = 70;
+/* ─── HERO SLIDER (home) ─── */
+(function initSlider() {
+  const slider = document.querySelector('.hero-slider');
+  if (!slider) return;
+  const slides = [...slider.querySelectorAll('.hero-slide')];
+  const dotsWrap = slider.querySelector('.slider-dots');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0, timer = null;
 
-  function resize() {
-    W = canvas.width = canvas.offsetWidth || window.innerWidth;
-    H = canvas.height = canvas.offsetHeight || window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
+  const dots = slides.map((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `Show slide ${i + 1}`);
+    b.addEventListener('click', () => { go(i); restart(); });
+    dotsWrap.appendChild(b);
+    return b;
+  });
 
-  class Particle {
-    constructor() { this.reset(true); }
-    reset(init) {
-      this.x = Math.random() * W;
-      this.y = init ? Math.random() * H : H + 10;
-      this.vx = (Math.random() - 0.5) * 0.3;
-      this.vy = -(Math.random() * 0.4 + 0.1);
-      this.r = Math.random() * 1.8 + 0.5;
-      this.a = Math.random() * 0.5 + 0.15;
-    }
-    update() {
-      this.x += this.vx; this.y += this.vy;
-      if (this.y < -10) this.reset(false);
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${BLUE},${this.a})`;
-      ctx.fill();
-    }
+  function go(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => {
+      s.classList.toggle('active', n === current);
+      s.setAttribute('aria-hidden', n === current ? 'false' : 'true');
+    });
+    dots.forEach((d, n) => d.classList.toggle('active', n === current));
   }
-  for (let i = 0; i < COUNT; i++) particles.push(new Particle());
+  function restart() {
+    clearInterval(timer);
+    if (!reduceMotion) timer = setInterval(() => go(current + 1), 6500);
+  }
 
-  function drawLines() {
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 130) {
-          const alpha = (1 - dist / 130) * 0.12;
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(46,155,230,${alpha})`;
-          ctx.lineWidth = 0.6;
-          ctx.stroke();
-        }
-      }
-    }
-  }
-  function loop() {
-    ctx.clearRect(0, 0, W, H);
-    particles.forEach(p => { p.update(); p.draw(); });
-    drawLines();
-    requestAnimationFrame(loop);
-  }
-  loop();
+  slider.querySelector('.slider-arrow.prev').addEventListener('click', () => { go(current - 1); restart(); });
+  slider.querySelector('.slider-arrow.next').addEventListener('click', () => { go(current + 1); restart(); });
+  slider.addEventListener('mouseenter', () => clearInterval(timer));
+  slider.addEventListener('mouseleave', restart);
+
+  go(0);
+  restart();
 })();
 
 /* ─── SCROLL REVEAL ─── */
 (function initReveal() {
   const targets = document.querySelectorAll(
-    '.service-card, .step, .stack-item, .result-card, .why-point, .section-header, .contact-info, .contact-form, .feature-card, .split-text, .split-visual'
+    '.svc-card, .step, .section-header, .about-media, .about-text, .faq-card, .faq-media, .contact-info, .contact-form, .feature-card, .split-text, .split-visual'
   );
   targets.forEach(el => el.classList.add('reveal'));
   const observer = new IntersectionObserver((entries) => {
@@ -182,21 +157,3 @@ if (form) {
     }
   });
 }
-
-/* ─── HERO INTRO ANIMATION ─── */
-document.addEventListener('DOMContentLoaded', () => {
-  const els = [
-    document.querySelector('.hero-badge'),
-    document.querySelector('.hero-title'),
-    document.querySelector('.hero-sub'),
-    document.querySelector('.hero-actions'),
-    document.querySelector('.hero-metrics')
-  ];
-  els.forEach((el, i) => {
-    if (!el) return;
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(24px)';
-    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-    setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; }, 180 + i * 140);
-  });
-});

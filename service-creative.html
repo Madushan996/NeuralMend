@@ -8,17 +8,30 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-service="creative">
-  <div class="page-bg"></div>
+  <!-- HEADER -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-info">
+        <a href="mailto:neuralmend@gmail.com"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>neuralmend@gmail.com</a>
+        <span class="hide-sm"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>Response within 24 hours</span>
+      </div>
+      <div class="topbar-social">
+        <a href="https://www.instagram.com/neuralmend/" target="_blank" rel="noopener" aria-label="neuralMend on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
+        <a href="mailto:neuralmend@gmail.com" aria-label="Email neuralMend"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg></a>
+      </div>
+    </div>
+  </div>
 
-  <!-- NAV -->
   <nav id="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo-link"><img src="logo-light.png" alt="neuralMend" class="nav-logo-img" /></a>
+      <a href="index.html" class="nav-logo-link"><img src="logo-mark.png" alt="neuralMend" class="nav-logo-img" /></a>
       <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
         <li>
           <a href="index.html#services">Services
             <svg class="chev" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
@@ -30,14 +43,13 @@
           </div>
         </li>
         <li><a href="index.html#process">Process</a></li>
-        <li><a href="index.html#results">Results</a></li>
-        <li><a href="index.html#contact" class="nav-cta">Get Started
-          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-        </a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Free Consultation</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
+  <!-- /HEADER -->
 
   <!-- VIDEO HERO -->
   <section class="video-hero">
@@ -57,7 +69,6 @@
         <a href="#features" class="btn-ghost">See What We Create</a>
       </div>
     </div>
-    <div class="scroll-hint on-dark"><span>Scroll</span><div class="scroll-line"></div></div>
   </section>
 
   <!-- FEATURES -->
@@ -104,7 +115,7 @@
   </section>
 
   <!-- SPLIT -->
-  <section class="section">
+  <section class="section alt">
     <div class="container">
       <div class="split reverse">
         <div class="split-text">
@@ -119,21 +130,19 @@
           </ul>
         </div>
         <div class="split-visual">
-          <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div>
+          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1100&q=75" alt="Video editing timeline on a screen" loading="lazy" />
         </div>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="section">
-    <div class="cta-band">
-      <div class="cta-inner">
-        <h2>Let's make your brand impossible to scroll past.</h2>
-        <p>Share your brand and goals — we'll produce a sample and show you what AI-powered creative can do.</p>
-        <a href="index.html#contact" class="btn-light">Start a Production
-          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-        </a>
+  <section class="cta-photo" style="background-image:url('https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&fit=crop&w=2000&q=70')">
+    <div class="container">
+      <h2>Let's make your brand impossible to scroll past.</h2>
+      <p>Share your brand and goals — we'll produce a sample and show you what AI-powered creative can do.</p>
+      <div class="hero-actions">
+        <a href="index.html#contact" class="btn-light">Start a Production <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
       </div>
     </div>
   </section>
@@ -144,7 +153,7 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <a href="index.html" class="footer-logo"><img src="logo-light.png" alt="neuralMend" /></a>
-          <p>AI automation, consultation and creative production for forward-thinking businesses.</p>
+          <p>AI automation, consultation, Amazon agents and creative production for forward-thinking businesses.</p>
         </div>
         <div class="footer-col">
           <h4>Services</h4>
@@ -154,8 +163,9 @@
         </div>
         <div class="footer-col">
           <h4>Company</h4>
+          <a href="index.html#about">About Us</a>
           <a href="index.html#process">Our Process</a>
-          <a href="index.html#results">Results</a>
+          <a href="index.html#faq">FAQ</a>
           <a href="index.html#contact">Contact</a>
           <a href="mailto:neuralmend@gmail.com">neuralmend@gmail.com</a>
           <a href="https://www.instagram.com/neuralmend/" target="_blank" rel="noopener">Instagram @neuralmend</a>
@@ -163,10 +173,11 @@
       </div>
       <div class="footer-bottom">
         <p>© 2026 neuralMend — All rights reserved.</p>
-        <p>Crafted with precision.</p>
+        <p>Photos: Unsplash</p>
       </div>
     </div>
   </footer>
+  <!-- /FOOTER -->
 
   <script src="main.js"></script>
 </body>
