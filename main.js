@@ -15,6 +15,7 @@ if (hamburger) {
     <button class="mobile-close" aria-label="Close">✕</button>
     <a href="index.html">Home</a>
     <a class="mm-sub" href="service-automation.html">Automation &amp; AI Consultation</a>
+    <a class="mm-sub" href="service-amazon-agent.html">Amazon Agent Creation</a>
     <a class="mm-sub" href="service-creative.html">Creative Productions</a>
     <a href="index.html#contact">Get Started</a>
   `;
@@ -22,6 +23,40 @@ if (hamburger) {
   hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
   mobileMenu.querySelector('.mobile-close').addEventListener('click', () => mobileMenu.classList.remove('open'));
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+}
+
+/* ─── SERVICE → CONTACT FORM PRE-FILL ─── */
+// Keys used in ?service= ; values must match the contact form's datalist options.
+const SERVICE_NAMES = {
+  automation: 'Business Process Automation & AI Consultation',
+  amazon: 'Amazon Agent Creation',
+  creative: 'Creative Productions'
+};
+
+// On a service page (<body data-service="...">), make every contact link carry the service.
+// It goes in the URL and in sessionStorage, because hosts with "clean URLs"
+// redirect index.html -> / and can drop the ?service= part on the way.
+const pageService = document.body.dataset.service;
+if (SERVICE_NAMES[pageService]) {
+  document.querySelectorAll('a[href="index.html#contact"]').forEach(a => {
+    a.setAttribute('href', `index.html?service=${pageService}#contact`);
+    a.addEventListener('click', () => {
+      try { sessionStorage.setItem('nm-service', pageService); } catch (e) {}
+    });
+  });
+}
+
+// On the home page, fill the "Service of interest" field.
+const serviceInput = document.getElementById('service');
+if (serviceInput) {
+  let requestedService = new URLSearchParams(window.location.search).get('service');
+  try {
+    requestedService = requestedService || sessionStorage.getItem('nm-service');
+    sessionStorage.removeItem('nm-service');
+  } catch (e) {}
+  if (SERVICE_NAMES[requestedService] && !serviceInput.value) {
+    serviceInput.value = SERVICE_NAMES[requestedService];
+  }
 }
 
 /* ─── PARTICLE CANVAS ─── */
@@ -142,7 +177,7 @@ if (form) {
     } catch (err) {
       btn.disabled = false;
       span.textContent = original;
-      alert('Sorry, your message could not be sent. Please email us directly at contact@neuralmend.agency.');
+      alert('Sorry, your message could not be sent. Please email us directly at neuralmend@gmail.com or message us on Instagram @neuralmend.');
       console.error('Web3Forms error:', err);
     }
   });

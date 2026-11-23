@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Agent Creation — neuralMend</title>
+  <meta name="description" content="Custom AI agents for Amazon sellers — pull your Seller Central and Ads data every week, run the checks, explain what changed, and recommend fact-checked actions you approve." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-service="amazon">
+  <div class="page-bg"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo-link"><img src="logo-light.png" alt="neuralMend" class="nav-logo-img" /></a>
+      <ul class="nav-links">
+        <li>
+          <a href="index.html#services">Services
+            <svg class="chev" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+          </a>
+          <div class="nav-dropdown">
+            <a href="service-automation.html"><span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span><span class="dd-text"><strong>Automation &amp; AI Consultation</strong><span>Automate operations, advise on AI</span></span></a>
+            <a href="service-amazon-agent.html"><span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span class="dd-text"><strong>Amazon Agent Creation</strong><span>AI agents that run your Amazon store</span></span></a>
+            <a href="service-creative.html"><span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8h.01M3 6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6z"/><path d="m3 16 5-5c.93-.93 2.07-.93 3 0l5 5"/><path d="m14 14 1-1c.93-.93 2.07-.93 3 0l3 3"/></svg></span><span class="dd-text"><strong>Creative Productions</strong><span>AI marketing content for business</span></span></a>
+          </div>
+        </li>
+        <li><a href="index.html#process">Process</a></li>
+        <li><a href="index.html#results">Results</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Get Started
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero page-hero-amz" id="hero">
+    <div class="hero-bg">
+      <canvas id="particleCanvas"></canvas>
+    </div>
+    <div class="hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Amazon Agent Creation</span></div>
+      <div class="hero-badge">Amazon Agent Creation</div>
+      <h1 class="hero-title">Your Amazon Store, <br /><span class="gradient-text">Analysed Every Week by AI.</span></h1>
+      <p class="hero-sub">We build a custom AI agent that pulls your Seller Central and Advertising data, runs the health checks, explains what changed, and hands you a ranked to-do list — every number fact-checked, every action yours to approve.</p>
+      <div class="hero-actions">
+        <a href="index.html#contact" class="btn-primary">Build My Amazon Agent
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </a>
+        <a href="#how" class="btn-ghost">See How It Works</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><span class="metric-num">6</span><span class="metric-label">Health Checks / Week</span></div>
+        <div class="metric-divider"></div>
+        <div class="metric"><span class="metric-num">100%</span><span class="metric-label">Numbers Fact-Checked</span></div>
+        <div class="metric-divider"></div>
+        <div class="metric"><span class="metric-num">0</span><span class="metric-label">Changes Without Approval</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+  </section>
+
+  <!-- WHAT IT DOES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="tag">What Your Agent Does</div>
+        <h2>An Analyst That <span class="gradient-text">Never Misses a Week</span></h2>
+        <p>Built around your products, your margins and your ad account — not a generic dashboard.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></div>
+          <h3>Automatic Data Collection</h3>
+          <p>Pulls sales, traffic, Buy Box, ad spend, fees and inventory from Amazon's Selling Partner, Advertising and Data Kiosk APIs — in parallel, every week.</p>
+        </div>
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m7 10 3 3 5-6"/></svg></div>
+          <h3>Fills the Gaps from Seller Central</h3>
+          <p>When an API is late or missing a number, the agent reads it from your Seller Central pages in a real browser — and only accepts values that match the exact week.</p>
+        </div>
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h3>Six Weekly Health Checks</h3>
+          <p>Traffic, conversion, Buy Box, profitability, ad efficiency and stock — each compared with your own recent weeks, so real problems stand out from normal swings.</p>
+        </div>
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+          <h3>Campaign &amp; Bid Analysis</h3>
+          <p>Every PPC campaign gets a verdict and a target bid calculated from your real margins — the agent never recommends bidding above break-even.</p>
+        </div>
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+          <h3>Plain-English Weekly Report</h3>
+          <p>An AI-written summary of what happened and why — with a built-in checker that rejects any number that isn't in your data. No invented "27% lift" claims.</p>
+        </div>
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <h3>Ask the Analyst</h3>
+          <p>Ask questions about any week in plain language. The agent looks up your history to answer, showing every source it used and flagging any figure it couldn't verify.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <div class="tag">How It Works</div>
+        <h2>From Raw Data to <span class="gradient-text">Approved Action</span></h2>
+        <p>A reliable, step-by-step workflow — code runs every step, AI only writes the explanation. Steps can't be skipped.</p>
+      </div>
+      <div class="process-steps six">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-content"><h3>Fetch</h3><p>The agent works out what's missing and pulls it from Amazon's APIs, falling back to Seller Central pages for any gap.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-content"><h3>Store</h3><p>Everything lands in your own database with its source recorded — a missing value stays missing, never a silent zero.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-content"><h3>Compute</h3><p>Health checks, profit and campaign analysis run in parallel, using pooled fees for a true per-unit margin.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <div class="step-content"><h3>Report</h3><p>If something needs fixing, the agent investigates the cause, ranks the actions, and writes a fact-checked report.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-number">05</div>
+          <div class="step-content"><h3>Approve</h3><p>You review each action — apply, reject or later. Every decision is logged, and nothing happens without your sign-off.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-number">06</div>
+          <div class="step-content"><h3>Measure</h3><p>The agent checks Amazon's change history to confirm each change was made — then measures whether it actually worked.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT: DASHBOARD -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div class="split-text">
+          <div class="tag">Your Dashboard</div>
+          <h2>One Screen for the <span class="gradient-text">Whole Week</span></h2>
+          <p>Your agent comes with a private, password-protected web dashboard hosted in the cloud. Pick a product and a week, and watch the analysis run live.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg> A clear verdict — Scale, Hold, Fix or Stop — with the reasons</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg> Each check drawn against your last 8 weeks</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg> Campaign spend vs. sales, and current CPC vs. what you can afford</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg> A "Do this week" list with one-click approve or reject</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg> Follow-up on approved changes: made? worked?</li>
+          </ul>
+        </div>
+        <div class="split-visual report-visual">
+          <div class="report-mock" aria-hidden="true">
+            <div class="rm-head">
+              <div>
+                <div class="rm-kicker">Weekly report</div>
+                <div class="rm-title">Product A · Week 47</div>
+              </div>
+              <div class="rm-stamp">FIX</div>
+            </div>
+            <div class="rm-gates">
+              <span class="lamp ok">Traffic</span>
+              <span class="lamp ok">Conversion</span>
+              <span class="lamp ok">Buy Box</span>
+              <span class="lamp warn">Ad efficiency</span>
+              <span class="lamp ok">Profit</span>
+              <span class="lamp ok">Stock</span>
+            </div>
+            <div class="rm-label">Do this week</div>
+            <div class="rm-action">
+              <div><strong>Lower bids · Campaign 2</strong><span>CPC $1.42 → target $1.05 (break-even cap)</span></div>
+              <div class="rm-btns"><span class="rm-btn yes">Apply</span><span class="rm-btn">Later</span></div>
+            </div>
+            <div class="rm-action">
+              <div><strong>Pause · Campaign 5</strong><span>Spend with no sales over 8 weeks</span></div>
+              <div class="rm-btns"><span class="rm-btn yes">Apply</span><span class="rm-btn">Later</span></div>
+            </div>
+            <div class="rm-foot"><span class="dot"></span> All figures verified against your data</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFEGUARDS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="tag">Built-in Safeguards</div>
+        <h2>Smart Enough to Advise. <span class="gradient-text">Designed to Be Trusted.</span></h2>
+        <p>Your ad account and your margins are too important for guesswork. Every agent we build ships with these guardrails.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></div>
+          <h3>Human in the Loop</h3>
+          <p>The agent recommends; you decide. Approval is a required step in the workflow, not an optional extra — and every decision is recorded.</p>
+        </div>
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div>
+          <h3>Grounded Numbers Only</h3>
+          <p>Every figure the AI writes is matched against your actual data. If it can't be verified, the report is rewritten — or falls back to plain facts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h3>Profit-First Rules</h3>
+          <p>Target ACoS is capped at your real break-even, and "stop" calls need sustained losses — one bad week or a handful of clicks is never enough.</p>
+        </div>
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Read-Only by Default</h3>
+          <p>Out of the box the agent only reads your data. Optional bid updates are previewed first, capped per change, and never sent without you typing to confirm.</p>
+        </div>
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3>Your Logins Stay Yours</h3>
+          <p>The agent never types your password. You sign in to Seller Central yourself, and API keys are kept in secure secret storage.</p>
+        </div>
+        <div class="feature-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Back-Tested Advice</h3>
+          <p>Replay any past week through the same rules to see whether the advice would have paid off — and get a second opinion on what was tried before.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT: WHAT YOU GET -->
+  <section class="section">
+    <div class="container">
+      <div class="split reverse">
+        <div class="split-text">
+          <div class="tag">What You Get</div>
+          <h2>Built for Your Store, <span class="gradient-text">Owned by You</span></h2>
+          <p>We design, build and deploy the agent around your catalogue, costs and goals — then hand it over with full documentation.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg> Connected to your Selling Partner &amp; Advertising APIs</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg> Rules tuned to your margins, fees and target ACoS</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg> Private cloud dashboard for you and your team</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg> Can also plug into Claude Desktop as an assistant tool</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg> Fully tested code, documentation and handoff</li>
+          </ul>
+        </div>
+        <div class="split-visual">
+          <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="cta-band">
+      <div class="cta-inner">
+        <h2>Ready to give your Amazon store its own analyst?</h2>
+        <p>Tell us about your products and ad account — we'll scope an agent that fits your store and your workflow.</p>
+        <a href="index.html#contact" class="btn-light">Book a Free Consultation
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo"><img src="logo-light.png" alt="neuralMend" /></a>
+          <p>AI automation, consultation and creative production for forward-thinking businesses.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="service-automation.html">Automation &amp; AI Consultation</a>
+          <a href="service-amazon-agent.html">Amazon Agent Creation</a>
+          <a href="service-creative.html">Creative Productions</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="index.html#process">Our Process</a>
+          <a href="index.html#results">Results</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="mailto:neuralmend@gmail.com">neuralmend@gmail.com</a>
+          <a href="https://www.instagram.com/neuralmend/" target="_blank" rel="noopener">Instagram @neuralmend</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 neuralMend — All rights reserved.</p>
+        <p>Crafted with precision.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
