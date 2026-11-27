@@ -152,7 +152,7 @@ if (form) {
     } catch (err) {
       btn.disabled = false;
       span.textContent = original;
-      alert('Sorry, your message could not be sent. Please email us directly at neuralmend@gmail.com or message us on Instagram @neuralmend.');
+      alert('Sorry, your message could not be sent. Please email us directly at hello@neuralmend.agency or message us on Instagram @neuralmend.');
       console.error('Web3Forms error:', err);
     }
   });
